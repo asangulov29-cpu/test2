@@ -1,0 +1,56 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Расписание класса {{ school_class.name }} - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Главная</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'schedule' %}">Расписание</a></li>
+                <li class="breadcrumb-item active">{{ school_class.name }}</li>
+            </ol>
+        </nav>
+        <h2><i class="bi bi-calendar3"></i> Расписание класса {{ school_class.name }}</h2>
+    </div>
+</div>
+
+{% if schedule_by_day %}
+<div class="row g-4">
+    {% for day, lessons in schedule_by_day.items %}
+    <div class="col-lg-4 col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-calendar-day"></i> {{ day }}
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    {% for lesson in lessons %}
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="badge bg-secondary me-2">{{ lesson.lesson_number }}</span>
+                                <strong>{{ lesson.subject.name }}</strong>
+                                {% if lesson.subject.teacher %}
+                                <br><small class="text-muted">{{ lesson.subject.teacher.get_full_name }}</small>
+                                {% endif %}
+                            </div>
+                            <small class="text-muted">
+                                Урок {{ lesson.lesson_number }}
+                            </small>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> Расписание для этого класса не найдено.
+</div>
+{% endif %}
+{% endblock %}

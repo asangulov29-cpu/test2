@@ -1,0 +1,112 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Отметить посещаемость - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Главная</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'attendance' %}">Посещаемость</a></li>
+                <li class="breadcrumb-item active">Отметить</li>
+            </ol>
+        </nav>
+        <h2><i class="bi bi-check-circle"></i> Отметить посещаемость</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-filter"></i> Выберите класс
+            </div>
+            <div class="card-body">
+                <form method="get">
+                    <div class="mb-3">
+                        <label for="class_id" class="form-label">Класс</label>
+                        <select name="class_id" id="class_id" class="form-select" onchange="this.form.submit()">
+                            <option value="">-- Выберите класс --</option>
+                            {% for cls in classes %}
+                            <option value="{{ cls.id }}" {% if selected_class.id == cls.id %}selected{% endif %}>
+                                {{ cls.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        {% if selected_class and students %}
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-people"></i> Ученики класса {{ selected_class.name }}
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="class_id" value="{{ selected_class.id }}">
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="date" class="form-label">Дата</label>
+                            <input type="date" name="date" id="date" class="form-control" 
+                                   value="{{ today|date:'Y-m-d' }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subject_id" class="form-label">Предмет (необязательно)</label>
+                            <select name="subject_id" id="subject_id" class="form-select">
+                                <option value="">Общая посещаемость</option>
+                                {% for subject in selected_class.subjects.all %}
+                                <option value="{{ subject.id }}">{{ subject.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Ученик</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in students %}
+                            <tr>
+                                <td>{{ student.get_full_name|default:student.username }}</td>
+                                <td>
+                                    <select name="status_{{ student.id }}" class="form-select form-select-sm">
+                                        <option value="present">Присутствует</option>
+                                        <option value="absent">Отсутствует</option>
+                                        <option value="late">Опоздал</option>
+                                        <option value="excused">Уважительная причина</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Сохранить
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% elif selected_class %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i> В этом классе нет учеников.
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Выберите класс для отметки посещаемости.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

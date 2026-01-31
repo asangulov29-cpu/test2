@@ -1,0 +1,64 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Добавить домашнее задание - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Главная</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'homework' %}">Домашние задания</a></li>
+                <li class="breadcrumb-item active">Добавить задание</li>
+            </ol>
+        </nav>
+        <h2><i class="bi bi-plus-circle"></i> Добавить домашнее задание</h2>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                            <p class="mb-0">{{ field.label }}: {{ error }}</p>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label for="id_school_class" class="form-label">Класс *</label>
+                        {{ form.school_class }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_student" class="form-label">Ученик *</label>
+                        {{ form.student }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_text" class="form-label">Текст задания *</label>
+                        {{ form.text }}
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Сохранить
+                        </button>
+                        <a href="{% url 'homework' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Отмена
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

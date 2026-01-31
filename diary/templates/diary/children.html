@@ -1,0 +1,46 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Мои дети - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="bi bi-people"></i> Мои дети</h2>
+    </div>
+</div>
+
+{% if children %}
+<div class="row g-4">
+    {% for child_data in children %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-person"></i> {{ child_data.student.user.get_full_name }}
+            </div>
+            <div class="card-body">
+                <p>
+                    <strong>Класс:</strong> 
+                    {% if child_data.school_class %}
+                    {{ child_data.school_class.name }}
+                    {% else %}
+                    <span class="text-muted">Не назначен</span>
+                    {% endif %}
+                </p>
+                <p><strong>Email:</strong> {{ child_data.student.user.email|default:"-" }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'child-detail' child_data.student.id %}" class="btn btn-primary">
+                    <i class="bi bi-eye"></i> Подробнее
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> У вас нет привязанных детей.
+    Обратитесь к администратору для привязки.
+</div>
+{% endif %}
+{% endblock %}

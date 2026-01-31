@@ -1,0 +1,101 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Мои классы - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="bi bi-people"></i> Мои классы</h2>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- My Subjects -->
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-book"></i> Мои предметы
+            </div>
+            <div class="card-body">
+                {% if subjects %}
+                <ul class="list-group list-group-flush">
+                    {% for subject in subjects %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ subject.name }}
+                        <span class="badge bg-secondary">{{ subject.classes.count }} кл.</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted mb-0">Нет назначенных предметов</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Class Management -->
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <i class="bi bi-person-badge"></i> Классное руководство
+            </div>
+            <div class="card-body">
+                {% if managed_classes %}
+                <ul class="list-group list-group-flush">
+                    {% for cls in managed_classes %}
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ cls.name }}</strong>
+                                <br><small class="text-muted">{{ cls.students.count }} учеников</small>
+                            </div>
+                            <a href="{% url 'class-students' cls.id %}" class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted mb-0">Вы не являетесь классным руководителем</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Teaching Classes -->
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-warning">
+                <i class="bi bi-mortarboard"></i> Преподаю в классах
+            </div>
+            <div class="card-body">
+                {% if teaching_classes %}
+                <ul class="list-group list-group-flush">
+                    {% for cls in teaching_classes %}
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ cls.name }}</strong>
+                                <br><small class="text-muted">{{ cls.school.name }}</small>
+                            </div>
+                            <div>
+                                <a href="{% url 'class-schedule' cls.id %}" class="btn btn-sm btn-outline-warning" title="Расписание">
+                                    <i class="bi bi-calendar"></i>
+                                </a>
+                                <a href="{% url 'class-students' cls.id %}" class="btn btn-sm btn-outline-primary" title="Ученики">
+                                    <i class="bi bi-people"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted mb-0">Нет назначенных классов</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

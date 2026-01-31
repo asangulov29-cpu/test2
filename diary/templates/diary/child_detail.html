@@ -1,0 +1,91 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}{{ student.user.get_full_name }} - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Главная</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'children' %}">Мои дети</a></li>
+                <li class="breadcrumb-item active">{{ student.user.get_full_name }}</li>
+            </ol>
+        </nav>
+        <h2><i class="bi bi-person"></i> {{ student.user.get_full_name }}</h2>
+        <p class="text-muted">
+            Класс: {{ school_class.name|default:"Не назначен" }}
+        </p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <i class="bi bi-star"></i> Последние оценки
+            </div>
+            <div class="card-body">
+                {% if grades %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Предмет</th>
+                                <th>Оценка</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for grade in grades %}
+                            <tr>
+                                <td>{{ grade.subject.name }}</td>
+                                <td><span class="badge grade-badge grade-{{ grade.value }}">{{ grade.value }}</span></td>
+                                <td><small>{{ grade.created_at|date:"d.m.Y" }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted mb-0">Нет оценок</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-warning">
+                <i class="bi bi-book"></i> Домашние задания
+            </div>
+            <div class="card-body">
+                {% if homework %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Класс</th>
+                                <th>Текст задания</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for hw in homework %}
+                            <tr>
+                                <td>{{ hw.school_class.name }}</td>
+                                <td>{{ hw.text|truncatewords:15 }}</td>
+                                <td>{{ hw.created_at|date:"d.m.Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted mb-0">Нет домашних заданий</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

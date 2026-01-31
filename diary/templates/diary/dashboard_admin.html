@@ -1,0 +1,128 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Панель администратора - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="bi bi-house"></i> Панель администратора</h2>
+        <p class="text-muted">Управление системой электронного дневника</p>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="row g-4">
+    <div class="col-lg-2 col-md-4 col-6">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-building display-4"></i>
+                <h3 class="mt-2">{{ stats.schools }}</h3>
+                <p class="mb-0">Школ</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-6">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-door-open display-4"></i>
+                <h3 class="mt-2">{{ stats.classes }}</h3>
+                <p class="mb-0">Классов</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-6">
+        <div class="card bg-info text-white h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-mortarboard display-4"></i>
+                <h3 class="mt-2">{{ stats.students }}</h3>
+                <p class="mb-0">Учеников</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-6">
+        <div class="card bg-warning h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-person-workspace display-4"></i>
+                <h3 class="mt-2">{{ stats.teachers }}</h3>
+                <p class="mb-0">Учителей</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-6">
+        <div class="card bg-secondary text-white h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-people display-4"></i>
+                <h3 class="mt-2">{{ stats.parents }}</h3>
+                <p class="mb-0">Родителей</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-6">
+        <div class="card bg-dark text-white h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-gear display-4"></i>
+                <a href="{% url 'admin:index' %}" class="btn btn-light mt-2">
+                    Админ-панель
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Links -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-lightning"></i> Управление
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <a href="{% url 'admin:diary_user_changelist' %}" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-people"></i> Пользователи
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{% url 'admin:diary_school_changelist' %}" class="btn btn-outline-success w-100">
+                            <i class="bi bi-building"></i> Школы
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{% url 'admin:diary_class_changelist' %}" class="btn btn-outline-info w-100">
+                            <i class="bi bi-door-open"></i> Классы
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{% url 'admin:diary_subject_changelist' %}" class="btn btn-outline-warning w-100">
+                            <i class="bi bi-book"></i> Предметы
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- API Documentation -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-code-slash"></i> API Документация
+            </div>
+            <div class="card-body">
+                <p>Для интеграции с внешними системами используйте REST API:</p>
+                <div class="d-flex gap-2">
+                    <a href="/swagger/" class="btn btn-outline-primary" target="_blank">
+                        <i class="bi bi-file-code"></i> Swagger UI
+                    </a>
+                    <a href="/redoc/" class="btn btn-outline-secondary" target="_blank">
+                        <i class="bi bi-file-text"></i> ReDoc
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

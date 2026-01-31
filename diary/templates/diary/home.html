@@ -1,0 +1,63 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Добро пожаловать - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row align-items-center min-vh-75">
+    <div class="col-lg-6">
+        <h1 class="display-4 fw-bold">Электронный дневник</h1>
+        <p class="lead text-muted">
+            Современная система для управления школьным образовательным процессом.
+            Отслеживайте успеваемость, расписание и домашние задания в одном месте.
+        </p>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg px-4 me-md-2">
+                <i class="bi bi-box-arrow-in-right"></i> Войти
+            </a>
+            <a href="{% url 'register' %}" class="btn btn-outline-secondary btn-lg px-4">
+                <i class="bi bi-person-plus"></i> Регистрация
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="row g-4 mt-4">
+            <div class="col-6">
+                <div class="card h-100 border-primary">
+                    <div class="card-body text-center">
+                        <i class="bi bi-mortarboard display-4 text-primary"></i>
+                        <h5 class="card-title mt-3">Ученикам</h5>
+                        <p class="card-text small">Просмотр оценок, расписания и домашних заданий</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card h-100 border-success">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people display-4 text-success"></i>
+                        <h5 class="card-title mt-3">Родителям</h5>
+                        <p class="card-text small">Контроль успеваемости и посещаемости детей</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card h-100 border-warning">
+                    <div class="card-body text-center">
+                        <i class="bi bi-person-workspace display-4 text-warning"></i>
+                        <h5 class="card-title mt-3">Учителям</h5>
+                        <p class="card-text small">Выставление оценок и управление заданиями</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card h-100 border-danger">
+                    <div class="card-body text-center">
+                        <i class="bi bi-shield-check display-4 text-danger"></i>
+                        <h5 class="card-title mt-3">Администраторам</h5>
+                        <p class="card-text small">Полное управление системой</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

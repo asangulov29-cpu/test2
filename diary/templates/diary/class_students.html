@@ -1,0 +1,56 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Ученики класса {{ school_class.name }} - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Главная</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'my-classes' %}">Мои классы</a></li>
+                <li class="breadcrumb-item active">{{ school_class.name }}</li>
+            </ol>
+        </nav>
+        <h2><i class="bi bi-people"></i> Ученики класса {{ school_class.name }}</h2>
+        <p class="text-muted">{{ school_class.school.name }}</p>
+    </div>
+</div>
+
+{% if students %}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>ФИО</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>
+                            <i class="bi bi-person text-primary"></i>
+                            {{ student.user.get_full_name|default:student.user.username }}
+                        </td>
+                        <td>{{ student.user.email|default:"-" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer">
+        <small class="text-muted">Всего учеников: {{ students|length }}</small>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> В этом классе нет учеников.
+</div>
+{% endif %}
+{% endblock %}

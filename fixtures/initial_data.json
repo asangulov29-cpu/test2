@@ -1,0 +1,491 @@
+[
+  {
+    "model": "diary.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$test$hash",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "Администратор",
+      "last_name": "Системы",
+      "email": "admin@school.ru",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "admin",
+      "phone": "+7 (999) 000-00-00",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "diary.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$test$hash",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "teacher1",
+      "first_name": "Мария",
+      "last_name": "Иванова",
+      "email": "ivanova@school.ru",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "teacher",
+      "phone": "+7 (999) 111-11-11",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "diary.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$test$hash",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "teacher2",
+      "first_name": "Петр",
+      "last_name": "Сидоров",
+      "email": "sidorov@school.ru",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "teacher",
+      "phone": "+7 (999) 222-22-22",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "diary.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$test$hash",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "student1",
+      "first_name": "Алексей",
+      "last_name": "Петров",
+      "email": "petrov@school.ru",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "student",
+      "phone": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "diary.user",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$test$hash",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "student2",
+      "first_name": "Елена",
+      "last_name": "Смирнова",
+      "email": "smirnova@school.ru",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "student",
+      "phone": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "diary.user",
+    "pk": 6,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$test$hash",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "student3",
+      "first_name": "Дмитрий",
+      "last_name": "Козлов",
+      "email": "kozlov@school.ru",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "student",
+      "phone": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "diary.user",
+    "pk": 7,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$test$hash",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "parent1",
+      "first_name": "Ольга",
+      "last_name": "Петрова",
+      "email": "petrova.parent@mail.ru",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "parent",
+      "phone": "+7 (999) 333-33-33",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "diary.user",
+    "pk": 8,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$test$hash",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "parent2",
+      "first_name": "Игорь",
+      "last_name": "Смирнов",
+      "email": "smirnov.parent@mail.ru",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "parent",
+      "phone": "+7 (999) 444-44-44",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "diary.school",
+    "pk": 1,
+    "fields": {
+      "name": "Школа №1 им. А.С. Пушкина",
+      "address": "г. Москва, ул. Пушкинская, д. 10",
+      "phone": "+7 (495) 123-45-67",
+      "email": "school1@edu.ru"
+    }
+  },
+  {
+    "model": "diary.school",
+    "pk": 2,
+    "fields": {
+      "name": "Гимназия №42",
+      "address": "г. Москва, ул. Ленина, д. 25",
+      "phone": "+7 (495) 765-43-21",
+      "email": "gymnasium42@edu.ru"
+    }
+  },
+  {
+    "model": "diary.class",
+    "pk": 1,
+    "fields": {
+      "name": "9А",
+      "school": 1,
+      "students": [4, 5, 6],
+      "class_teacher": 2
+    }
+  },
+  {
+    "model": "diary.class",
+    "pk": 2,
+    "fields": {
+      "name": "9Б",
+      "school": 1,
+      "students": [],
+      "class_teacher": 3
+    }
+  },
+  {
+    "model": "diary.subject",
+    "pk": 1,
+    "fields": {
+      "name": "Математика",
+      "teacher": 2,
+      "classes": [1, 2]
+    }
+  },
+  {
+    "model": "diary.subject",
+    "pk": 2,
+    "fields": {
+      "name": "Русский язык",
+      "teacher": 2,
+      "classes": [1]
+    }
+  },
+  {
+    "model": "diary.subject",
+    "pk": 3,
+    "fields": {
+      "name": "Физика",
+      "teacher": 3,
+      "classes": [1, 2]
+    }
+  },
+  {
+    "model": "diary.subject",
+    "pk": 4,
+    "fields": {
+      "name": "История",
+      "teacher": 3,
+      "classes": [1]
+    }
+  },
+  {
+    "model": "diary.schedule",
+    "pk": 1,
+    "fields": {
+      "school_class": 1,
+      "subject": 1,
+      "weekday": 0,
+      "lesson_number": 1,
+      "start_time": "08:30:00",
+      "end_time": "09:15:00"
+    }
+  },
+  {
+    "model": "diary.schedule",
+    "pk": 2,
+    "fields": {
+      "school_class": 1,
+      "subject": 2,
+      "weekday": 0,
+      "lesson_number": 2,
+      "start_time": "09:25:00",
+      "end_time": "10:10:00"
+    }
+  },
+  {
+    "model": "diary.schedule",
+    "pk": 3,
+    "fields": {
+      "school_class": 1,
+      "subject": 3,
+      "weekday": 0,
+      "lesson_number": 3,
+      "start_time": "10:20:00",
+      "end_time": "11:05:00"
+    }
+  },
+  {
+    "model": "diary.schedule",
+    "pk": 4,
+    "fields": {
+      "school_class": 1,
+      "subject": 4,
+      "weekday": 1,
+      "lesson_number": 1,
+      "start_time": "08:30:00",
+      "end_time": "09:15:00"
+    }
+  },
+  {
+    "model": "diary.schedule",
+    "pk": 5,
+    "fields": {
+      "school_class": 1,
+      "subject": 1,
+      "weekday": 1,
+      "lesson_number": 2,
+      "start_time": "09:25:00",
+      "end_time": "10:10:00"
+    }
+  },
+  {
+    "model": "diary.schedule",
+    "pk": 6,
+    "fields": {
+      "school_class": 1,
+      "subject": 3,
+      "weekday": 2,
+      "lesson_number": 1,
+      "start_time": "08:30:00",
+      "end_time": "09:15:00"
+    }
+  },
+  {
+    "model": "diary.grade",
+    "pk": 1,
+    "fields": {
+      "student": 4,
+      "subject": 1,
+      "grade": 5,
+      "date": "2024-01-15",
+      "comment": "Отличная работа на уроке",
+      "teacher": 2
+    }
+  },
+  {
+    "model": "diary.grade",
+    "pk": 2,
+    "fields": {
+      "student": 4,
+      "subject": 1,
+      "grade": 4,
+      "date": "2024-01-18",
+      "comment": "Контрольная работа",
+      "teacher": 2
+    }
+  },
+  {
+    "model": "diary.grade",
+    "pk": 3,
+    "fields": {
+      "student": 4,
+      "subject": 2,
+      "grade": 5,
+      "date": "2024-01-16",
+      "comment": "Диктант",
+      "teacher": 2
+    }
+  },
+  {
+    "model": "diary.grade",
+    "pk": 4,
+    "fields": {
+      "student": 5,
+      "subject": 1,
+      "grade": 4,
+      "date": "2024-01-15",
+      "comment": "",
+      "teacher": 2
+    }
+  },
+  {
+    "model": "diary.grade",
+    "pk": 5,
+    "fields": {
+      "student": 5,
+      "subject": 3,
+      "grade": 5,
+      "date": "2024-01-17",
+      "comment": "Лабораторная работа",
+      "teacher": 3
+    }
+  },
+  {
+    "model": "diary.grade",
+    "pk": 6,
+    "fields": {
+      "student": 6,
+      "subject": 4,
+      "grade": 3,
+      "date": "2024-01-19",
+      "comment": "Нужно повторить материал",
+      "teacher": 3
+    }
+  },
+  {
+    "model": "diary.homework",
+    "pk": 1,
+    "fields": {
+      "subject": 1,
+      "school_class": 1,
+      "description": "Решить задачи №15-20 из учебника. Подготовиться к контрольной работе.",
+      "assigned_date": "2024-01-15",
+      "due_date": "2024-01-22",
+      "teacher": 2
+    }
+  },
+  {
+    "model": "diary.homework",
+    "pk": 2,
+    "fields": {
+      "subject": 2,
+      "school_class": 1,
+      "description": "Написать сочинение на тему 'Мой любимый герой русской литературы'. Объем: 2-3 страницы.",
+      "assigned_date": "2024-01-16",
+      "due_date": "2024-01-23",
+      "teacher": 2
+    }
+  },
+  {
+    "model": "diary.homework",
+    "pk": 3,
+    "fields": {
+      "subject": 3,
+      "school_class": 1,
+      "description": "Прочитать параграф 25. Ответить на вопросы в конце параграфа письменно.",
+      "assigned_date": "2024-01-17",
+      "due_date": "2024-01-24",
+      "teacher": 3
+    }
+  },
+  {
+    "model": "diary.attendance",
+    "pk": 1,
+    "fields": {
+      "student": 4,
+      "date": "2024-01-15",
+      "subject": 1,
+      "status": "present",
+      "note": ""
+    }
+  },
+  {
+    "model": "diary.attendance",
+    "pk": 2,
+    "fields": {
+      "student": 5,
+      "date": "2024-01-15",
+      "subject": 1,
+      "status": "present",
+      "note": ""
+    }
+  },
+  {
+    "model": "diary.attendance",
+    "pk": 3,
+    "fields": {
+      "student": 6,
+      "date": "2024-01-15",
+      "subject": 1,
+      "status": "late",
+      "note": "Опоздал на 10 минут"
+    }
+  },
+  {
+    "model": "diary.attendance",
+    "pk": 4,
+    "fields": {
+      "student": 4,
+      "date": "2024-01-16",
+      "subject": 2,
+      "status": "absent",
+      "note": "Болезнь"
+    }
+  },
+  {
+    "model": "diary.attendance",
+    "pk": 5,
+    "fields": {
+      "student": 5,
+      "date": "2024-01-16",
+      "subject": 2,
+      "status": "present",
+      "note": ""
+    }
+  },
+  {
+    "model": "diary.parentstudentlink",
+    "pk": 1,
+    "fields": {
+      "parent": 7,
+      "student": 4,
+      "relation": "mother"
+    }
+  },
+  {
+    "model": "diary.parentstudentlink",
+    "pk": 2,
+    "fields": {
+      "parent": 8,
+      "student": 5,
+      "relation": "father"
+    }
+  }
+]

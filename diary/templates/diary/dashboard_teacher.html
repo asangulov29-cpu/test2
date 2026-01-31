@@ -1,0 +1,147 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Панель учителя - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="bi bi-house"></i> Добро пожаловать, {{ user.first_name|default:user.username }}!</h2>
+        <p class="text-muted">Панель учителя</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- My Subjects -->
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-book"></i> Мои предметы
+            </div>
+            <div class="card-body">
+                {% if subjects %}
+                <ul class="list-group list-group-flush">
+                    {% for subject in subjects %}
+                    <li class="list-group-item">{{ subject.name }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted mb-0">Нет назначенных предметов</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Managed Classes -->
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <i class="bi bi-people"></i> Классное руководство
+            </div>
+            <div class="card-body">
+                {% if managed_classes %}
+                <ul class="list-group list-group-flush">
+                    {% for cls in managed_classes %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        {{ cls.name }}
+                        <a href="{% url 'class-students' cls.id %}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted mb-0">Вы не являетесь классным руководителем</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Teaching Classes -->
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-warning">
+                <i class="bi bi-mortarboard"></i> Преподаю в классах
+            </div>
+            <div class="card-body">
+                {% if teaching_classes %}
+                <ul class="list-group list-group-flush">
+                    {% for cls in teaching_classes %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        {{ cls.name }}
+                        <a href="{% url 'class-schedule' cls.id %}" class="btn btn-sm btn-outline-warning">
+                            <i class="bi bi-calendar"></i>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted mb-0">Нет назначенных классов</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-lightning"></i> Быстрые действия
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'add-grade' %}" class="btn btn-success">
+                        <i class="bi bi-plus-circle"></i> Добавить оценку
+                    </a>
+                    <a href="{% url 'add-homework' %}" class="btn btn-warning">
+                        <i class="bi bi-plus-circle"></i> Добавить ДЗ
+                    </a>
+                    <a href="{% url 'my-classes' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-people"></i> Мои классы
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Homework -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-book"></i> Недавно добавленные ДЗ
+            </div>
+            <div class="card-body">
+                {% if recent_homework %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Класс</th>
+                                <th>Ученик</th>
+                                <th>Дата</th>
+                                <th>Текст</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for hw in recent_homework %}
+                            <tr>
+                                <td>{{ hw.school_class.name }}</td>
+                                <td>{{ hw.student.user.get_full_name }}</td>
+                                <td>{{ hw.created_at|date:"d.m.Y" }}</td>
+                                <td>{{ hw.text|truncatewords:10 }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted mb-0">Нет добавленных заданий</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

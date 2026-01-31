@@ -1,0 +1,119 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Панель ученика - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="bi bi-house"></i> Добро пожаловать, {{ user.first_name|default:user.username }}!</h2>
+        <p class="text-muted">
+            {% if school_class %}
+            Класс: <strong>{{ school_class.name }}</strong>
+            {% else %}
+            Вы не привязаны к классу
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Today's Schedule -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-calendar-day"></i> Расписание на сегодня
+            </div>
+            <div class="card-body">
+                {% if today_schedule %}
+                <ul class="list-group list-group-flush">
+                    {% for lesson in today_schedule %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="badge bg-secondary me-2">{{ lesson.lesson_number }}</span>
+                        Урок {{ lesson.lesson_number }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted mb-0">Сегодня нет уроков</p>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'schedule' %}" class="btn btn-sm btn-outline-primary">
+                    Полное расписание <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Grades -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <i class="bi bi-star"></i> Последние оценки
+            </div>
+            <div class="card-body">
+                {% if recent_grades %}
+                <ul class="list-group list-group-flush">
+                    {% for grade in recent_grades %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ grade.subject.name }}</strong>
+                            <br><small class="text-muted">{{ grade.created_at|date:"d.m.Y" }}</small>
+                        </div>
+                        <span class="badge grade-badge grade-{{ grade.value }}">{{ grade.value }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted mb-0">Пока нет оценок</p>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'grades' %}" class="btn btn-sm btn-outline-success">
+                    Все оценки <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Homework -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-warning">
+                <i class="bi bi-book"></i> Предстоящие домашние задания
+            </div>
+            <div class="card-body">
+                {% if upcoming_homework %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Класс</th>
+                                <th>Текст задания</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for hw in upcoming_homework %}
+                            <tr>
+                                <td>{{ hw.school_class.name }}</td>
+                                <td>{{ hw.text|truncatewords:20 }}</td>
+                                <td>{{ hw.created_at|date:"d.m.Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted mb-0">Нет предстоящих заданий</p>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'homework' %}" class="btn btn-sm btn-outline-warning">
+                    Все задания <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

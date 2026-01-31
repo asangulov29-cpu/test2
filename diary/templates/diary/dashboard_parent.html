@@ -1,0 +1,80 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Панель родителя - Электронный дневник{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="bi bi-house"></i> Добро пожаловать, {{ user.first_name|default:user.username }}!</h2>
+        <p class="text-muted">Панель родителя</p>
+    </div>
+</div>
+
+{% if children %}
+<div class="row g-4">
+    {% for child_data in children %}
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-person"></i> {{ child_data.student.user.get_full_name }}
+            </div>
+            <div class="card-body">
+                <p class="mb-2">
+                    <strong>Класс:</strong> 
+                    {% if child_data.school_class %}
+                    {{ child_data.school_class.name }}
+                    {% else %}
+                    <span class="text-muted">Не назначен</span>
+                    {% endif %}
+                </p>
+                
+                <h6 class="mt-3">Последние оценки:</h6>
+                {% if child_data.recent_grades %}
+                <div class="d-flex flex-wrap gap-2">
+                    {% for grade in child_data.recent_grades %}
+                    <span class="badge grade-badge grade-{{ grade.value }}" 
+                          title="{{ grade.subject.name }} - {{ grade.created_at|date:'d.m.Y' }}">
+                        {{ grade.value }}
+                    </span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted small">Нет оценок</p>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'child-detail' child_data.student.id %}" class="btn btn-sm btn-outline-primary">
+                    Подробнее <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> У вас нет привязанных детей. 
+    Обратитесь к администратору для привязки.
+</div>
+{% endif %}
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-lightning"></i> Быстрые действия
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'children' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-people"></i> Мои дети
+                    </a>
+                    <a href="{% url 'homework' %}" class="btn btn-outline-warning">
+                        <i class="bi bi-book"></i> Домашние задания
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
